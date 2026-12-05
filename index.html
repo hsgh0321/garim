@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가림 · Garim — 개인정보 마스킹 도구</title>
+<meta name="description" content="텍스트나 PDF 속 전화번호·이메일·주민등록번호·카드번호를 브라우저 안에서 찾아 가려 주는 도구">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+
+<div class="frame"><div class="app">
+
+  <aside class="side">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 7 10.5v12.2C7 33.4 14 41.6 24 44c10-2.4 17-10.6 17-21.3V10.5L24 4Z" fill="#fff" fill-opacity=".95"/><rect x="14" y="19" width="20" height="10" rx="3" fill="#2563eb"/><rect x="14" y="19" width="9" height="10" rx="3" fill="#93c5fd"/></svg>
+      <div><b data-i18n="appName">가림</b><small data-i18n="tagline"></small></div>
+    </div>
+
+    <ol class="steps" id="steps" data-i18n-aria="stepsLabel">
+      <li data-step="1"><span class="dot">1</span><span data-i18n="step1"></span></li>
+      <li data-step="2"><span class="dot">2</span><span data-i18n="step2"></span></li>
+      <li data-step="3"><span class="dot">3</span><span data-i18n="step3"></span></li>
+      <li data-step="4"><span class="dot">4</span><span data-i18n="step4"></span></li>
+    </ol>
+
+    <div class="side-bottom">
+      <div class="lang" role="group" data-i18n-aria="langLabel">
+        <button class="btn seg" data-lang="ko" type="button">한국어</button>
+        <button class="btn seg" data-lang="en" type="button">EN</button>
+        <button class="btn seg" data-lang="zh" type="button">中文</button>
+      </div>
+      <div class="privacy-badge">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1Zm2 0h6V8a3 3 0 0 0-6 0v2Z" fill="currentColor"/></svg>
+        <span data-i18n="privacyShort"></span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div class="title-wrap">
+        <h1><span data-i18n="appName">가림</span>
+          <span class="eraser-demo" aria-hidden="true">
+            <span class="line"><span class="orig">010-1234-5678</span><span class="masked">010-****-5678</span></span>
+            <svg class="eraser" viewBox="0 0 40 28"><g transform="rotate(-14 20 14)"><rect x="3" y="4" width="34" height="20" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/><rect x="3" y="4" width="14" height="20" rx="5" fill="#60a5fa"/><rect x="12" y="4" width="5" height="20" fill="#60a5fa"/><rect x="17" y="4" width="1.4" height="20" fill="#94a3b8"/></g></svg>
+          </span>
+        </h1>
+        <p data-i18n="subtitle"></p>
+      </div>
+      <div class="mode" role="group" data-i18n-aria="modeLabel">
+        <button class="btn seg" data-mode="text" type="button" data-i18n="modeText"></button>
+        <button class="btn seg" data-mode="pdf" type="button" data-i18n="modePdf"></button>
+      </div>
+    </header>
+
+    <section class="cards" id="cards" data-mode="text">
+      <!-- 입력 -->
+      <article class="card" id="card-input">
+        <div class="card-head"><h2 data-i18n="inputTitle"></h2>
+          <div class="actions">
+            <button class="btn ghost" id="btn-sample" type="button" data-i18n="sample"></button>
+            <button class="btn ghost" id="btn-sample-pdf" type="button" data-i18n="samplePdf" hidden></button>
+            <button class="btn ghost" id="btn-clear" type="button" data-i18n="clear"></button>
+          </div>
+        </div>
+        <div class="card-body">
+          <textarea id="input" spellcheck="false" data-i18n-ph="placeholder"></textarea>
+          <div id="drop" class="drop" tabindex="0" role="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V8h4.5L13 3.5ZM12 11l3.5 3.5-1.4 1.4-1.1-1.1V19h-2v-4.2l-1.1 1.1-1.4-1.4L12 11Z" fill="currentColor"/></svg>
+            <b data-i18n="dropHint"></b><small data-i18n="dropSub"></small>
+            <span class="btn primary small" data-i18n="pickPdf"></span>
+          </div>
+          <div id="fileinfo" class="fileinfo" hidden></div>
+          <p id="error" class="error" role="alert" hidden></p>
+          <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+        </div>
+      </article>
+
+      <!-- 탐지 결과 -->
+      <article class="card" id="card-detect">
+        <div class="card-head"><h2 data-i18n="detectTitle"></h2>
+          <div class="pager" id="pager" hidden>
+            <button class="btn icon" id="btn-prev" type="button" data-i18n-aria="prev">‹</button>
+            <span id="page-label"></span>
+            <button class="btn icon" id="btn-next" type="button" data-i18n-aria="next">›</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="preview" class="preview"></div>
+          <canvas id="detect-canvas" class="page-canvas" hidden></canvas>
+          <p id="detect-empty" class="empty"></p>
+        </div>
+      </article>
+
+      <!-- 마스킹 결과 -->
+      <article class="card" id="card-result">
+        <div class="card-head"><h2 data-i18n="resultTitle"></h2>
+          <div class="actions"><button class="btn primary" id="btn-mask" type="button" data-i18n="maskBtn"></button></div>
+        </div>
+        <div class="card-body">
+          <pre id="result" class="result" hidden></pre>
+          <canvas id="result-canvas" class="page-canvas" hidden></canvas>
+          <p id="result-empty" class="empty"></p>
+        </div>
+        <div class="card-foot">
+          <button class="btn accent" id="btn-copy" type="button" disabled data-i18n="copyBtn"></button>
+          <button class="btn accent" id="btn-download" type="button" disabled data-i18n="downloadPdf" hidden></button>
+        </div>
+      </article>
+    </section>
+
+    <section class="tiles" id="tiles">
+      <div class="tile total"><span class="label" data-i18n="total"></span><span class="count"><b id="count-total">0</b><small data-i18n="unit"></small></span></div>
+      <div class="tile" data-type="phone"><i class="swatch"></i><span class="label" data-i18n="phone"></span><span class="count"><b id="count-phone">0</b><small data-i18n="unit"></small></span><label class="switch"><input type="checkbox" role="switch" checked data-toggle="phone"><span class="knob"></span></label></div>
+      <div class="tile" data-type="email"><i class="swatch"></i><span class="label" data-i18n="email"></span><span class="count"><b id="count-email">0</b><small data-i18n="unit"></small></span><label class="switch"><input type="checkbox" role="switch" checked data-toggle="email"><span class="knob"></span></label></div>
+      <div class="tile" data-type="rrn"><i class="swatch"></i><span class="label" data-i18n="rrn"></span><span class="count"><b id="count-rrn">0</b><small data-i18n="unit"></small></span><label class="switch"><input type="checkbox" role="switch" checked data-toggle="rrn"><span class="knob"></span></label></div>
+      <div class="tile" data-type="card"><i class="swatch"></i><span class="label" data-i18n="card"></span><span class="count"><b id="count-card">0</b><small data-i18n="unit"></small></span><label class="switch"><input type="checkbox" role="switch" checked data-toggle="card"><span class="knob"></span></label></div>
+    </section>
+
+    <footer class="foot">
+      <span id="foot-privacy" data-i18n="privacy"></span>
+      <span data-i18n="disclaimer"></span>
+      <span data-i18n="notDetected"></span>
+    </footer>
+  </main>
+</div></div>
+
+<div class="lightbox" id="lightbox" hidden><canvas id="lightbox-canvas"></canvas><button class="btn primary" id="lightbox-close" type="button" data-i18n="close"></button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="libs/pdf.min.js"></script>
+<script src="libs/jspdf.umd.min.js"></script>
+<script src="js/detector.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/sample-pdf.js"></script>
+<script src="js/pdfhelper.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
