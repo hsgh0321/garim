@@ -1,0 +1,968 @@
+{
+ "pass": 59,
+ "total": 59,
+ "results": [
+  {
+   "kind": "detect",
+   "name": "전화 하이픈",
+   "text": "010-1234-5678",
+   "expected": {
+    "phone": 1,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 1,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "전화 연속",
+   "text": "01012345678",
+   "expected": {
+    "phone": 1,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 1,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "전화 공백",
+   "text": "010 1234 5678",
+   "expected": {
+    "phone": 1,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 1,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "전화 011(10자리)",
+   "text": "011-123-4567",
+   "expected": {
+    "phone": 1,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 1,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "전화 한글 사이",
+   "text": "연락처는010-9999-8888입니다",
+   "expected": {
+    "phone": 1,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 1,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "전화 2건",
+   "text": "a 010-1111-2222, b 010-3333-4444",
+   "expected": {
+    "phone": 2,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 2,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 02 지역번호",
+   "text": "02-123-4567",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 14자리 연속(전화 시작 패턴 포함)",
+   "text": "21010123456789",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 뒤에 숫자 이어짐",
+   "text": "010-1234-56789",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 자리 부족",
+   "text": "0101234",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 031",
+   "text": "031-123-4567",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 긴 숫자열",
+   "text": "번호 12345678901234",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "이메일 기본",
+   "text": "user@example.com",
+   "expected": {
+    "phone": 0,
+    "email": 1,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 1,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "이메일 복합",
+   "text": "a.b+c@sub.domain.co.kr",
+   "expected": {
+    "phone": 0,
+    "email": 1,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 1,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "이메일 문장 속",
+   "text": "메일: kim_min-ji@test.org 입니다",
+   "expected": {
+    "phone": 0,
+    "email": 1,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 1,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "이메일 짧음",
+   "text": "x@y.io",
+   "expected": {
+    "phone": 0,
+    "email": 1,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 1,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "이메일 2건",
+   "text": "a@b.com, c@d.net",
+   "expected": {
+    "phone": 0,
+    "email": 2,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 2,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 도메인 없음",
+   "text": "user@",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 @ 없음",
+   "text": "user.example.com",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 로컬 없음",
+   "text": "@example.com",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 localhost",
+   "text": "user@localhost",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 TLD 없음",
+   "text": "user@example",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "주민 하이픈",
+   "text": "900101-1234567",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 1,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 1,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "주민 연속",
+   "text": "9001011234567",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 1,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 1,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "주민 공백",
+   "text": "900101 1234567",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 1,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 1,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "주민 2000년대",
+   "text": "010203-3123456",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 1,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 1,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "주민 여성",
+   "text": "850315-2345678",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 1,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 1,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "주민 외국인(5)",
+   "text": "900101-5234567",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 1,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 1,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 월 13",
+   "text": "991301-1234567",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 일 32",
+   "text": "900132-1234567",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 성별 9",
+   "text": "900101-9234567",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 성별 0",
+   "text": "900101-0234567",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 2월 30일",
+   "text": "900230-1234567",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 14자리",
+   "text": "90010112345678",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "카드 하이픈",
+   "text": "4111-1111-1111-1111",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 1
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 1
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "카드 공백",
+   "text": "4111 1111 1111 1111",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 1
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 1
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "카드 연속",
+   "text": "4111111111111111",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 1
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 1
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "카드 마스터 테스트번호",
+   "text": "5555-5555-5555-4444",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 1
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 1
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 Luhn 실패",
+   "text": "4111-1111-1111-1112",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 Luhn 실패(1234…)",
+   "text": "1234-5678-9012-3456",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 15자리",
+   "text": "4111-1111-1111-111",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "비탐지 17자리",
+   "text": "41111111111111111",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "혼합 전화+이메일",
+   "text": "연락: 010-1234-5678 / a@b.co",
+   "expected": {
+    "phone": 1,
+    "email": 1,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 1,
+    "email": 1,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "혼합 카드+전화",
+   "text": "4111 1111 1111 1111 010-1234-5678",
+   "expected": {
+    "phone": 1,
+    "email": 0,
+    "rrn": 0,
+    "card": 1
+   },
+   "actual": {
+    "phone": 1,
+    "email": 0,
+    "rrn": 0,
+    "card": 1
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "혼합 전부",
+   "text": "010-1234-5678 a@b.co 900101-1234567 4111 1111 1111 1111",
+   "expected": {
+    "phone": 1,
+    "email": 1,
+    "rrn": 1,
+    "card": 1
+   },
+   "actual": {
+    "phone": 1,
+    "email": 1,
+    "rrn": 1,
+    "card": 1
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "빈 문자열",
+   "text": "",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "토글 전화 끔",
+   "text": "010-1234-5678 a@b.co",
+   "expected": {
+    "phone": 0,
+    "email": 1,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 1,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "토글 전부 끔",
+   "text": "010-1234-5678 a@b.co 900101-1234567 4111 1111 1111 1111",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 0,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "detect",
+   "name": "토글 주민만 켬",
+   "text": "010-1234-5678 900101-1234567",
+   "expected": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 1,
+    "card": 0
+   },
+   "actual": {
+    "phone": 0,
+    "email": 0,
+    "rrn": 1,
+    "card": 0
+   },
+   "ok": true
+  },
+  {
+   "kind": "mask",
+   "name": "마스킹 010-1234-5678",
+   "text": "010-1234-5678",
+   "expected": "010-****-5678",
+   "actual": "010-****-5678",
+   "ok": true
+  },
+  {
+   "kind": "mask",
+   "name": "마스킹 01012345678",
+   "text": "01012345678",
+   "expected": "010****5678",
+   "actual": "010****5678",
+   "ok": true
+  },
+  {
+   "kind": "mask",
+   "name": "마스킹 010 9876 5432",
+   "text": "010 9876 5432",
+   "expected": "010 **** 5432",
+   "actual": "010 **** 5432",
+   "ok": true
+  },
+  {
+   "kind": "mask",
+   "name": "마스킹 abcd@x.com",
+   "text": "abcd@x.com",
+   "expected": "a***@x.com",
+   "actual": "a***@x.com",
+   "ok": true
+  },
+  {
+   "kind": "mask",
+   "name": "마스킹 a@x.com",
+   "text": "a@x.com",
+   "expected": "*@x.com",
+   "actual": "*@x.com",
+   "ok": true
+  },
+  {
+   "kind": "mask",
+   "name": "마스킹 900101-1234567",
+   "text": "900101-1234567",
+   "expected": "900101-*******",
+   "actual": "900101-*******",
+   "ok": true
+  },
+  {
+   "kind": "mask",
+   "name": "마스킹 4111-1111-1111-1111",
+   "text": "4111-1111-1111-1111",
+   "expected": "****-****-****-1111",
+   "actual": "****-****-****-1111",
+   "ok": true
+  },
+  {
+   "kind": "mask",
+   "name": "마스킹 4111 1111 1111 1111",
+   "text": "4111 1111 1111 1111",
+   "expected": "**** **** **** 1111",
+   "actual": "**** **** **** 1111",
+   "ok": true
+  },
+  {
+   "kind": "mask",
+   "name": "마스킹 메일 abcd@x.com 전화 010-1234-5678 끝",
+   "text": "메일 abcd@x.com 전화 010-1234-5678 끝",
+   "expected": "메일 a***@x.com 전화 010-****-5678 끝",
+   "actual": "메일 a***@x.com 전화 010-****-5678 끝",
+   "ok": true
+  },
+  {
+   "kind": "mask",
+   "name": "마스킹 02-123-4567 은 그대로",
+   "text": "02-123-4567 은 그대로",
+   "expected": "02-123-4567 은 그대로",
+   "actual": "02-123-4567 은 그대로",
+   "ok": true
+  }
+ ]
+}

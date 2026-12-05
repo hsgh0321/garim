@@ -1,0 +1,69 @@
+{
+ "pages_original": 2,
+ "pages_masked": 2,
+ "cases": [
+  {
+   "page": 1,
+   "literal": "010-1234-5678",
+   "min_masked_coverage": 1.0,
+   "max_kept_coverage": 0.0,
+   "ok": true
+  },
+  {
+   "page": 1,
+   "literal": "010 9876 5432",
+   "min_masked_coverage": 1.0,
+   "max_kept_coverage": 0.0,
+   "ok": true
+  },
+  {
+   "page": 1,
+   "literal": "minji.kim@example.com",
+   "min_masked_coverage": 1.0,
+   "max_kept_coverage": 0.0,
+   "ok": true
+  },
+  {
+   "page": 2,
+   "literal": "team-lead@sample.co.kr",
+   "min_masked_coverage": 1.0,
+   "max_kept_coverage": 0.08,
+   "ok": true
+  },
+  {
+   "page": 2,
+   "literal": "900101-1234567",
+   "min_masked_coverage": 1.0,
+   "max_kept_coverage": 0.0,
+   "ok": true
+  },
+  {
+   "page": 2,
+   "literal": "4111 1111 1111 1111",
+   "min_masked_coverage": 1.0,
+   "max_kept_coverage": 0.0,
+   "ok": true
+  }
+ ],
+ "distractors": [
+  {
+   "page": 1,
+   "literal": "02-123-4567",
+   "max_coverage": 0.0,
+   "ok": true
+  },
+  {
+   "page": 2,
+   "literal": "991301-1234567",
+   "max_coverage": 0.0,
+   "ok": true
+  },
+  {
+   "page": 2,
+   "literal": "4111-1111-1111-1112",
+   "max_coverage": 0.0,
+   "ok": true
+  }
+ ],
+ "ok": true
+}
